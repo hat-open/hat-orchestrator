@@ -49,8 +49,6 @@ def main():
 
 def sync_main(conf: json.Data):
     """Sync main"""
-    aio.init_asyncio()
-
     validator = json.DefaultSchemaValidator(json_schema_repo)
     validator.validate('hat-orchestrator://orchestrator.yaml', conf)
 
