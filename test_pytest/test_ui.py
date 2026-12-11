@@ -79,7 +79,7 @@ def port():
 @pytest.fixture
 async def connect(port):
     return functools.partial(juggler.connect,
-                             net.TcpAddress('127.0.0.1' , port))
+                             net.TcpAddress('127.0.0.1', port))
 
 
 async def test_create(patch_autoflush_delay, port):
