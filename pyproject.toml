@@ -1,6 +1,6 @@
 [project]
 name = "hat-orchestrator"
-version = "0.7.10"
+version = "0.7.11"
 description = "Hat orchestrator"
 readme = "README.rst"
 requires-python = ">=3.10"
@@ -8,8 +8,8 @@ license = "Apache-2.0"
 dependencies = [
     "appdirs ~=1.4.4",
     "hat-aio ~=0.7.15",
+    "hat-drivers ~=0.10.16",
     "hat-json ~=0.6.9",
-    "hat-juggler ~=0.7.8",
     "hat-util ~=0.6.25",
 ]
 classifiers = [
@@ -20,16 +20,16 @@ classifiers = [
 hat-orchestrator = "hat.orchestrator.main:main"
 
 [project.urls]
-Homepage = "http://hat-open.com"
+Homepage = "https://hat-open.com"
 Repository = "https://github.com/hat-open/hat-orchestrator.git"
-Documentation = "http://hat-orchestrator.hat-open.com"
+Documentation = "https://hat-orchestrator.hat-open.com"
 
 [dependency-groups]
 run = [
     "appdirs ~=1.4.4",
     "hat-aio ~=0.7.15",
+    "hat-drivers ~=0.10.16",
     "hat-json ~=0.6.9",
-    "hat-juggler ~=0.7.8",
     "hat-util ~=0.6.25",
 ]
 build = [

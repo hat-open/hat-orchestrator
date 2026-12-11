@@ -8,7 +8,8 @@ import logging
 
 from hat import aio
 from hat import json
-from hat import juggler
+from hat.drivers import juggler
+from hat.drivers import net
 
 import hat.orchestrator.component
 
@@ -17,7 +18,7 @@ mlog: logging.Logger = logging.getLogger(__name__)
 """Module logger"""
 
 autoflush_delay: float = 0.2
-"""Jugler autoflush delay"""
+"""Juggler autoflush delay"""
 
 
 async def create(host: str,
@@ -43,8 +44,7 @@ async def create(host: str,
                 component.register_change_cb(update_state))
             update_state()
 
-        srv._srv = await juggler.listen(host=host,
-                                        port=port,
+        srv._srv = await juggler.listen(addr=net.TcpAddress(host, port),
                                         request_cb=srv._on_request,
                                         static_dir=ui_path,
                                         htpasswd_file=htpasswd,

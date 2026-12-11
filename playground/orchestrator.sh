@@ -6,7 +6,7 @@ PLAYGROUND_PATH=$(dirname "$(realpath "$0")")
 LOG_LEVEL=DEBUG
 CONF_PATH=$DATA_PATH/orchestrator.yaml
 
-cat > $CONF_PATH <<EOF
+cat >$CONF_PATH <<EOF
 type: orchestrator
 log:
     version: 1

@@ -1,6 +1,6 @@
 import r from '@hat-open/renderer';
 import * as u from '@hat-open/util';
-import * as juggler from '@hat-open/juggler';
+import * as juggler from '@hat-open/drivers/juggler';
 
 
 type Status = 'STOPPED' | 'DELAYED' | 'STARTING' | 'RUNNING' | 'STOPPING';

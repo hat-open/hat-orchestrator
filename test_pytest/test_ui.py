@@ -4,8 +4,9 @@ import functools
 import pytest
 
 from hat import aio
-from hat import juggler
 from hat import util
+from hat.drivers import juggler
+from hat.drivers import net
 
 from hat.orchestrator.component import Status
 import hat.orchestrator.ui
@@ -77,7 +78,8 @@ def port():
 
 @pytest.fixture
 async def connect(port):
-    return functools.partial(juggler.connect, f'ws://127.0.0.1:{port}/ws')
+    return functools.partial(juggler.connect,
+                             net.TcpAddress('127.0.0.1' , port))
 
 
 async def test_create(patch_autoflush_delay, port):
